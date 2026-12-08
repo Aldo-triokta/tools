@@ -1,0 +1,158 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#09090d">
+
+    <title>NexByte Tools — All Tools in One Place</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">N</div>
+            <div class="logo-name">Nex<span>Byte</span></div>
+        </div>
+
+        <div class="nav-label">MENU UTAMA</div>
+
+        <button class="nav-item active" onclick="showHome()">
+            <span class="nav-icon">⌂</span> Dashboard
+        </button>
+
+        <button class="nav-item" onclick="filterCategory('all')">
+            <span class="nav-icon">▦</span> Semua Tools
+        </button>
+
+        <div class="nav-label">KATEGORI</div>
+
+        <button class="nav-item" onclick="filterCategory('utility')">
+            <span class="nav-icon">⚙</span> Utilities
+        </button>
+
+        <button class="nav-item" onclick="filterCategory('developer')">
+            <span class="nav-icon">⌘</span> Developer Tools
+        </button>
+
+        <button class="nav-item" onclick="filterCategory('text')">
+            <span class="nav-icon">✎</span> Text Tools
+        </button>
+
+        <button class="nav-item" onclick="filterCategory('converter')">
+            <span class="nav-icon">⇄</span> Converters
+        </button>
+
+        <div class="sidebar-bottom">
+            <p>✦ NexByte Tools</p>
+            <small>Simple tools. Better workflow.</small>
+        </div>
+
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <div class="top-left">
+                <button class="icon-btn menu-btn" onclick="toggleSidebar()">☰</button>
+                <div class="breadcrumb">
+                    Workspace / <span id="breadcrumb">Dashboard</span>
+                </div>
+            </div>
+
+            <div class="top-actions">
+                <button class="icon-btn" onclick="toggleTheme()">◐</button>
+                <div class="profile">N</div>
+            </div>
+        </header>
+
+        <section class="hero" id="hero">
+            <div class="hero-tag">✦ YOUR DIGITAL TOOLKIT</div>
+
+            <h1>
+                Everything you need.<br>
+                <span>All in one place.</span>
+            </h1>
+
+            <p>
+                Kumpulan tools praktis untuk membantu pekerjaan,
+                produktivitas, dan kebutuhan digital sehari-hari.
+                Gratis, simpel, dan mudah digunakan.
+            </p>
+
+            <div class="hero-decoration">⌘</div>
+        </section>
+
+        <div class="search-box">
+            <span class="search-symbol">⌕</span>
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Cari tools yang kamu butuhkan..."
+                oninput="searchTools()"
+            >
+        </div>
+
+        <section id="homeSection">
+
+            <div class="section-heading">
+                <div>
+                    <h2 id="sectionTitle">Explore Tools</h2>
+                    <p id="toolCount">Pilih tools untuk mulai bekerja.</p>
+                </div>
+            </div>
+
+            <div class="tools-grid" id="toolsGrid"></div>
+
+        </section>
+
+        <section class="workspace" id="workspace">
+
+            <div class="workspace-header">
+
+                <div class="workspace-title">
+                    <div class="tool-icon" id="workspaceIcon">⚙</div>
+
+                    <div>
+                        <h2 id="workspaceTitle">Tool Name</h2>
+                        <p id="workspaceDescription">Tool description</p>
+                    </div>
+                </div>
+
+                <button class="close-btn" onclick="closeTool()">
+                    ✕ Tutup
+                </button>
+
+            </div>
+
+            <div class="tool-content" id="toolContent"></div>
+
+        </section>
+
+        <footer class="footer">
+            <span>© 2026 NexByte Tools. All rights reserved.</span>
+            <span>Built for everyday productivity.</span>
+        </footer>
+
+    </main>
+
+</div>
+
+<div class="toast" id="toast">Berhasil!</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
